@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>IntegralX | حل‌گر انتگرال</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">∫</span><span><b>IntegralX</b><small>موتور حل انتگرال نمادین</small></span></a><span class="engine-status"><i></i> موتور محاسباتی فعال</span></header>
+    <main>
+      <section class="hero"><div class="eyebrow">ADVANCED MATHEMATICS WORKSPACE</div><h1>انتگرال را وارد کن؛<br><em>راه‌حل را ببین.</em></h1><p>محاسبه نمادین، بررسی عددی و مشاهده مرحله‌به‌مرحله روش حل در یک محیط یکپارچه.</p></section>
+      <section class="workspace">
+        <div class="panel input-panel">
+          <div class="panel-heading"><div><span class="step-label">01 / INPUT</span><h2>عبارت انتگرال</h2></div><span class="round-icon">∫</span></div>
+          <label for="expression">تابع زیر انتگرال</label>
+          <div class="math-input-wrap"><span class="integral-symbol">∫</span><input id="expression" dir="ltr" autocomplete="off" spellcheck="false" value="x^2 + 3*x + 2" placeholder="مثلاً: x^2 + sin(x)"></div>
+          <div class="hint">نمونه: <button class="example" data-expr="x^3 + 2*x">x³ + 2x</button><button class="example" data-expr="sin(2*x)">sin(2x)</button><button class="example" data-expr="1/x">1/x</button><button class="example" data-expr="exp(3*x)">e^(3x)</button></div>
+          <div class="field-grid"><div><label for="variable">متغیر انتگرال‌گیری</label><input id="variable" dir="ltr" value="x" maxlength="1"></div><div><label for="integralType">نوع انتگرال</label><select id="integralType"><option value="indefinite">نامعین</option><option value="definite">معین</option></select></div></div>
+          <div id="bounds" class="field-grid bounds hidden"><div><label for="lower">حد پایین</label><input id="lower" dir="ltr" type="number" step="any" value="0"></div><div><label for="upper">حد بالا</label><input id="upper" dir="ltr" type="number" step="any" value="1"></div></div>
+          <button id="solveBtn" class="solve-btn"><span>حل انتگرال</span><b>⟵</b></button>
+          <p id="error" class="error hidden" role="alert"></p>
+          <div class="syntax-note"><b>راهنمای نوشتار</b><span>توان: <code>x^2</code> · ضرب: <code>2*x</code> · رادیکال: <code>sqrt(x)</code></span><span>توابع: <code>sin</code>، <code>cos</code>، <code>tan</code>، <code>ln</code>، <code>exp</code></span></div>
+        </div>
+        <div class="panel result-panel" id="resultPanel">
+          <div class="panel-heading"><div><span class="step-label">02 / RESULT</span><h2>نتیجه محاسبه</h2></div><span class="round-icon result-icon">＝</span></div>
+          <div id="emptyState" class="empty-state"><div class="empty-symbol">∫</div><h3>هنوز محاسبه‌ای انجام نشده</h3><p>تابع موردنظر را وارد کن و روی دکمه حل انتگرال بزن.</p></div>
+          <div id="resultContent" class="hidden"><div class="result-caption" id="resultCaption">پادمشتق تابع</div><div id="resultMath" class="result-math" dir="ltr"></div><div class="result-actions"><button id="copyBtn" class="secondary-btn">کپی نتیجه</button><span id="solveMode" class="mode-tag"></span></div><div id="numericResult" class="numeric-result hidden"></div><button id="stepsBtn" class="steps-btn"><span>مشاهده مراحل حل</span><b>＋</b></button></div>
+        </div>
+      </section>
+      <section id="stepsSection" class="panel steps-panel hidden"><div class="panel-heading"><div><span class="step-label">03 / DERIVATION</span><h2>مراحل حل انتگرال</h2></div><span class="round-icon">⌁</span></div><div id="stepsList" class="steps-list"></div></section>
+      <section class="capabilities"><div><span class="step-label">ENGINE NOTES</span><h2>درباره موتور محاسباتی</h2></div><p>IntegralX از یک موتور نمادین ماژولار مبتنی بر درخت عبارت استفاده می‌کند. در مواردی که پادمشتق نمادین در قواعد فعلی پشتیبانی نشود، انتگرال معین می‌تواند با روش سیمپسون به‌صورت عددی تقریب زده شود؛ تقریب عددی با جواب نمادین یکسان نیست.</p></section>
+    </main>
+    <footer><span>IntegralX</span><span>ساخته‌شده برای یادگیری و محاسبات ریاضی</span></footer>
+  </div>
+  <script src="js/parser.js"></script><script src="js/integrator.js"></script><script src="js/renderer.js"></script><script src="js/app.js"></script>
+</body></html>
