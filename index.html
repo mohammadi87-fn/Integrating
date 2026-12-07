@@ -2,14 +2,21 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101827"><title>IntegralX | حل‌گر انتگرال</title>
+  <meta name="theme-color" content="#101827"><title>IntegralX | ابزارهای پیشرفته ریاضی</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">∫</span><span><b>IntegralX</b><small>موتور حل انتگرال نمادین</small></span></a><span class="engine-status"><i></i> موتور محاسباتی فعال</span></header>
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">∫</span><span><b>IntegralX</b><small>موتور محاسبات نمادین ریاضی</small></span></a><span class="engine-status"><i></i> موتور محاسباتی فعال</span></header>
     <main>
-      <section class="hero"><div class="eyebrow">ADVANCED MATHEMATICS WORKSPACE</div><h1>انتگرال را وارد کن؛<br><em>راه‌حل را ببین.</em></h1><p>محاسبه نمادین، بررسی عددی و مشاهده مرحله‌به‌مرحله روش حل در یک محیط یکپارچه.</p></section>
+      <section class="hero"><div class="eyebrow">ADVANCED MATHEMATICS WORKSPACE</div><h1>مسئله ریاضی را وارد کن؛<br><em>راه‌حل را ببین.</em></h1><p>انتگرال، مشتق، معادله و نامعادله را در یک محیط ماژولار حل و مراحل محاسبه را بررسی کن.</p></section>
+      <nav class="tool-tabs" aria-label="ابزارهای ریاضی">
+        <button class="tool-tab active" data-tool="integralTool">∫ انتگرال</button>
+        <button class="tool-tab" data-tool="derivativeTool">d/dx مشتق</button>
+        <button class="tool-tab" data-tool="equationTool">＝ معادله</button>
+        <button class="tool-tab" data-tool="inequalityTool">≤ نامعادله</button>
+      </nav>
+      <section id="integralTool">
       <section class="workspace">
         <div class="panel input-panel">
           <div class="panel-heading"><div><span class="step-label">01 / INPUT</span><h2>عبارت انتگرال</h2></div><span class="round-icon">∫</span></div>
@@ -29,9 +36,54 @@
         </div>
       </section>
       <section id="stepsSection" class="panel steps-panel hidden"><div class="panel-heading"><div><span class="step-label">03 / DERIVATION</span><h2>مراحل حل انتگرال</h2></div><span class="round-icon">⌁</span></div><div id="stepsList" class="steps-list"></div></section>
-      <section class="capabilities"><div><span class="step-label">ENGINE NOTES</span><h2>درباره موتور محاسباتی</h2></div><p>IntegralX از یک موتور نمادین ماژولار مبتنی بر درخت عبارت استفاده می‌کند. در مواردی که پادمشتق نمادین در قواعد فعلی پشتیبانی نشود، انتگرال معین می‌تواند با روش سیمپسون به‌صورت عددی تقریب زده شود؛ تقریب عددی با جواب نمادین یکسان نیست.</p></section>
+      </section>
+      <section id="derivativeTool" class="tool-page hidden">
+        <div class="workspace">
+          <div class="panel">
+            <div class="panel-heading"><div><span class="step-label">04 / DIFFERENTIATION</span><h2>مشتق‌گیری نمادین</h2></div><span class="round-icon">d/dx</span></div>
+            <label for="derivativeExpression">تابع f(x)</label>
+            <input id="derivativeExpression" class="wide-math-input" dir="ltr" value="x^3 + 2*x^2 - 5*x + 4" placeholder="مثلاً: sin(x^2) + 3*x">
+            <div class="field-grid"><div><label for="derivativeVariable">متغیر</label><input id="derivativeVariable" dir="ltr" value="x" maxlength="1"></div><div><label>نمونه</label><button class="example" data-fill="derivativeExpression" data-value="sin(x^2) + 3*x">sin(x²)+3x</button></div></div>
+            <button id="deriveBtn" class="solve-btn"><span>محاسبه مشتق</span><b>⟵</b></button><p id="derivativeError" class="error hidden" role="alert"></p>
+            <div class="syntax-note"><b>قواعد قابل پشتیبانی</b><span>توان، جمع، تفریق، ضرب، تقسیم و قاعده زنجیره‌ای</span><span>توابع مثلثاتی، نمایی، لگاریتمی و هایپربولیک</span></div>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><span class="step-label">05 / DERIVATIVE RESULT</span><h2>نتیجه مشتق</h2></div><span class="round-icon">f′</span></div>
+            <div id="derivativeEmpty" class="empty-state"><div class="empty-symbol">f′</div><h3>تابعی برای مشتق‌گیری وارد کن</h3><p>نتیجه نمادین و قواعد استفاده‌شده اینجا نمایش داده می‌شوند.</p></div>
+            <div id="derivativeOutput" class="hidden"><div class="result-caption">مشتق نمادین</div><div id="derivativeMath" class="result-math" dir="ltr"></div><div id="derivativeSteps" class="steps-list inline-steps"></div></div>
+          </div>
+        </div>
+      </section>
+      <section id="equationTool" class="tool-page hidden">
+        <div class="workspace">
+          <div class="panel"><div class="panel-heading"><div><span class="step-label">06 / EQUATION SOLVER</span><h2>حل معادله چندجمله‌ای</h2></div><span class="round-icon">＝</span></div>
+            <label for="equationExpression">عبارت سمت چپ معادله (برابر صفر در نظر گرفته می‌شود)</label><input id="equationExpression" class="wide-math-input" dir="ltr" value="x^2 - 5*x + 6" placeholder="مثلاً: x^3 - 2*x + 1">
+            <div class="field-grid"><div><label for="equationVariable">مجهول</label><input id="equationVariable" dir="ltr" value="x" maxlength="1"></div><div><label>نمونه‌ها</label><button class="example" data-fill="equationExpression" data-value="x^3 - 6*x^2 + 11*x - 6">درجه سوم</button></div></div>
+            <button id="equationBtn" class="solve-btn"><span>حل معادله</span><b>⟵</b></button><p id="equationError" class="error hidden" role="alert"></p>
+            <div class="syntax-note"><b>دامنه حل‌گر</b><span>معادلات چندجمله‌ای از درجه اول تا درجه ۱۲</span><span>ریشه‌های حقیقی؛ ریشه‌های درجه ۳ به بالا به‌صورت عددی و تقریبی</span></div>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><span class="step-label">07 / EQUATION RESULT</span><h2>جواب معادله</h2></div><span class="round-icon">x</span></div>
+            <div id="equationEmpty" class="empty-state"><div class="empty-symbol">x = ?</div><h3>معادله را وارد کن</h3><p>ضرایب، درجه معادله و ریشه‌های حقیقی نمایش داده می‌شوند.</p></div>
+            <div id="equationOutput" class="hidden"><div class="result-caption" id="equationCaption"></div><div id="equationMath" class="result-math" dir="ltr"></div><div id="equationSteps" class="steps-list inline-steps"></div></div>
+          </div>
+        </div>
+      </section>
+      <section id="inequalityTool" class="tool-page hidden">
+        <div class="workspace">
+          <div class="panel"><div class="panel-heading"><div><span class="step-label">08 / INEQUALITY SOLVER</span><h2>حل نامعادله چندجمله‌ای</h2></div><span class="round-icon">≤</span></div>
+            <label for="inequalityExpression">عبارت چندجمله‌ای</label><input id="inequalityExpression" class="wide-math-input" dir="ltr" value="x^2 - 5*x + 6" placeholder="مثلاً: x^3 - x">
+            <div class="field-grid"><div><label for="inequalityOperator">علامت نامعادله</label><select id="inequalityOperator"><option value=">">بزرگ‌تر از ۰ ( &gt; )</option><option value=">=">بزرگ‌تر یا مساوی ۰ ( ≥ )</option><option value="<">کوچک‌تر از ۰ ( &lt; )</option><option value="<=">کوچک‌تر یا مساوی ۰ ( ≤ )</option></select></div><div><label for="inequalityVariable">متغیر</label><input id="inequalityVariable" dir="ltr" value="x" maxlength="1"></div></div>
+            <button id="inequalityBtn" class="solve-btn"><span>حل نامعادله</span><b>⟵</b></button><p id="inequalityError" class="error hidden" role="alert"></p>
+            <div class="syntax-note"><b>روش حل</b><span>یافتن ریشه‌های حقیقی و ساخت جدول تعیین علامت</span><span>پشتیبانی از چندجمله‌ای‌های تک‌متغیره تا درجه ۱۲</span></div>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><span class="step-label">09 / INEQUALITY RESULT</span><h2>مجموعه جواب</h2></div><span class="round-icon">ℝ</span></div>
+            <div id="inequalityEmpty" class="empty-state"><div class="empty-symbol">x ∈ ?</div><h3>نامعادله را وارد کن</h3><p>بازه‌های جواب و جدول تعیین علامت اینجا نمایش داده می‌شوند.</p></div>
+            <div id="inequalityOutput" class="hidden"><div class="result-caption">مجموعه جواب روی محور اعداد حقیقی</div><div id="inequalityMath" class="result-math" dir="ltr"></div><div id="inequalitySteps" class="steps-list inline-steps"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="capabilities"><div><span class="step-label">ENGINE NOTES</span><h2>درباره موتور محاسباتی</h2></div><p>IntegralX از موتورهای مستقل برای انتگرال، مشتق‌گیری و حل چندجمله‌ای‌ها استفاده می‌کند. در معادلات درجه سوم و بالاتر، ریشه‌های حقیقی تقریبی‌اند؛ در انتگرال معینِ پشتیبانی‌نشده نیز روش سیمپسون فقط مقدار عددی تقریبی می‌دهد.</p></section>
     </main>
     <footer><span>IntegralX</span><span>ساخته‌شده برای یادگیری و محاسبات ریاضی</span></footer>
   </div>
-  <script src="js/parser.js"></script><script src="js/integrator.js"></script><script src="js/renderer.js"></script><script src="js/app.js"></script>
+  <script src="js/parser.js"></script><script src="js/integrator.js"></script><script src="js/renderer.js"></script><script src="js/app.js"></script><script src="js/derivative.js"></script><script src="js/polynomial.js"></script><script src="js/advanced.js"></script>
 </body></html>
